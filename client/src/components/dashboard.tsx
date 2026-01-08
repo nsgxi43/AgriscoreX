@@ -11,6 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertCircle } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 
+
 export default function Dashboard() {
     const navigate = useNavigate()
     const [loanAmount, setLoanAmount] = useState([50000])
@@ -25,6 +26,7 @@ export default function Dashboard() {
     })
     const [error, setError] = useState<string | null>(null)
     const [loading, setLoading] = useState(false)
+
 
     const handleSubmit = async () => {
         setError(null)
@@ -55,32 +57,20 @@ export default function Dashboard() {
         const amount = Number(loanAmount[0])
 
         if (isNaN(landSize) || landSize <= 0) {
-            setError("Land size must be a valid positive number.")
+            setError("Land Size must be a valid positive number")
             return
         }
-
         if (isNaN(experience) || experience < 0) {
-            setError("Farming experience cannot be negative.")
+            setError("Farming Experience must be a valid non-negative number")
             return
         }
 
-        // Check for non-numeric characters (though type=number input handles most)
-        if (!/^\d+(\.\d+)?$/.test(formData.land_size_acres)) {
-            setError("Land size contains invalid characters.")
-            return
-        }
-        if (!/^\d+$/.test(formData.experience_years)) {
-            setError("Experience years must be a whole number.")
-            return
-        }
-
-        if (isNaN(amount) || amount <= 0) {
-            setError("Loan amount must be a valid positive number.")
+        if (isNaN(amount) || amount < 10000) {
+            setError("Loan Amount must be at least ₹10,000")
             return
         }
 
         // Edge Case 3: Logical Constraints
-        // Assuming reasonably, experience shouldn't exceed typical human working years (e.g., 80)
         if (experience > 70) {
             setError("Please verify the farming experience years; value seems unusually high.")
             return
@@ -88,12 +78,6 @@ export default function Dashboard() {
 
         if (landSize > 10000) {
             setError("Land size exceeds maximum eligible limit for this automated assessment.")
-            return
-        }
-
-        // Edge Case 4: Loan Amount Bounds (if manually entered via input)
-        if (amount < 1000 || amount > 500000) {
-            setError("Loan amount must be between ₹1,000 and ₹5,00,000.")
             return
         }
 

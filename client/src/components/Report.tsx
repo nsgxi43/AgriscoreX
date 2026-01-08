@@ -2,10 +2,11 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts"
-import { ArrowLeft, Check, AlertTriangle, X, TrendingUp, DollarSign, Droplets, Sprout, Calendar } from "lucide-react"
+import { ArrowLeft, Check, AlertTriangle, X, TrendingUp } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { CREDIT_ACTION_MAP, mapBoosterTip } from "@/lib/CreditBoosterMapper"
+import { mapBoosterTip } from "@/lib/CreditBoosterMapper"
+
 
 export default function Report() {
     const location = useLocation()
@@ -169,7 +170,6 @@ export default function Report() {
                             <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                 <CardHeader className="border-b border-white/5 pb-4">
                                     <CardTitle className="text-xl font-bold text-gray-100 flex items-center gap-2">
-
                                         Application Summary & Approved Details
                                     </CardTitle>
                                 </CardHeader>
@@ -216,7 +216,6 @@ export default function Report() {
                                 <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                     <CardHeader className="border-b border-white/5 pb-4">
                                         <CardTitle className="text-xl font-bold text-gray-100 flex items-center gap-2">
-
                                             Risk Factors & Offer
                                         </CardTitle>
                                     </CardHeader>
@@ -250,17 +249,17 @@ export default function Report() {
                                                     {decision.key_reasons.map((reason: string, i: number) => (
                                                         <li key={i} className="flex items-start gap-3 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-200 font-medium text-sm">
                                                             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
+                                                            {/* Assuming reason is dynamic from backend, might need translation or is already English. Wrapping just in case */}
                                                             {reason}
                                                         </li>
                                                     ))}
                                                 </ul>
                                             ) : (
                                                 <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-xl text-green-300 font-medium flex items-center gap-3">
-
                                                     No critical risk factors identified.
                                                 </div>
                                             )}
-                                        </div>loan
+                                        </div>
                                     </CardContent>
                                 </Card>
                             </motion.div>
@@ -270,7 +269,6 @@ export default function Report() {
                                 <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                     <CardHeader className="pb-4">
                                         <CardTitle className="text-xl font-bold flex items-center gap-3 text-white">
-
                                             Improvement Plan
                                         </CardTitle>
                                     </CardHeader>
@@ -278,8 +276,6 @@ export default function Report() {
                                         {credit_booster.length > 0 ? (
                                             credit_booster.map((tip: any, i: number) => {
                                                 const mapped = mapBoosterTip(tip)
-
-
 
                                                 return (
                                                     <div key={i} className="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
