@@ -11,26 +11,31 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 export default function Dashboard() {
     const [loanAmount, setLoanAmount] = useState([50000])
     const [formData, setFormData] = useState({
+        farmer_id: "",
         land_size_acres: "",
         crop_type: "",
         irrigation: "",
         loan_purpose: "",
         experience_years: "",
+        location: "",
     })
     const [error, setError] = useState<string | null>(null)
-    const [success, setSuccess] = useState<boolean>(false)
+    const [result, setResult] = useState<any>(null)
+    const [loading, setLoading] = useState(false)
 
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
         setError(null)
-        setSuccess(false)
+        setResult(null)
 
         // Edge Case 1: Check for empty required fields
         const requiredFields = [
+            { key: "farmer_id", label: "Farmer ID" },
             { key: "land_size_acres", label: "Land Size" },
             { key: "experience_years", label: "Farming Experience" },
             { key: "crop_type", label: "Crop Type" },
             { key: "irrigation", label: "Irrigation Type" },
-            { key: "loan_purpose", label: "Loan Purpose" }
+            { key: "loan_purpose", label: "Loan Purpose" },
+            { key: "location", label: "Location" }
         ]
 
         const missingFields = requiredFields
@@ -75,15 +80,45 @@ export default function Dashboard() {
             return
         }
 
-        const payload = {
-            ...formData,
-            loan_amount: amount,
-            land_size_acres: landSize,
-            experience_years: experience,
-        }
+        setLoading(true)
 
-        console.log("Submitting credit assessment request:", payload)
-        setSuccess(true)
+        try {
+            const payload = {
+                farmer_id: formData.farmer_id,
+                land_size_acres: landSize,
+                crop_type: formData.crop_type,
+                irrigation: formData.irrigation,
+                loan_purpose: formData.loan_purpose,
+                experience_years: experience,
+                location: formData.location,
+                loan_amount: amount
+            }
+            console.log("🚀 [Frontend] Sending payload to server:", payload)
+
+            const response = await fetch("http://localhost:8000/assess", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            })
+
+            console.log("📡 [Frontend] Response status:", response.status)
+
+            if (!response.ok) {
+                const errorData = await response.json()
+                console.error("❌ [Frontend] Error response:", errorData)
+                throw new Error(errorData.detail || "Assessment failed")
+            }
+
+            const data = await response.json()
+            console.log("✅ [Frontend] Success data:", data)
+            setResult(data)
+
+        } catch (err: any) {
+            console.error("🔥 [Frontend] Fetch error:", err)
+            setError(err.message || "Failed to connect to assessment server")
+        } finally {
+            setLoading(false)
+        }
     }
 
     const handleChange = (field: string, value: string) => {
@@ -123,7 +158,40 @@ export default function Dashboard() {
                             </CardHeader>
                             <CardContent className="space-y-6">
 
+                                <div className="space-y-2">
+                                    <Label htmlFor="farmer_id" className="text-sm font-semibold text-gray-700">Farmer ID</Label>
+                                    <Input
+                                        id="farmer_id"
+                                        placeholder="e.g. KC1-1001"
+                                        value={formData.farmer_id}
+                                        onChange={(e) => handleChange("farmer_id", e.target.value)}
+                                        className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                    />
+                                    <p className="text-xs text-gray-500">Enter your Kisan Card ID</p>
+                                </div>
+
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="location" className="text-sm font-semibold text-gray-700">Location</Label>
+                                        <Select onValueChange={(val) => handleChange("location", val)}>
+                                            <SelectTrigger id="location" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                                <SelectValue placeholder="Select location" />
+                                            </SelectTrigger>
+                                            <SelectContent className="!bg-white !text-gray-900">
+                                                <SelectItem value="raichur" className="focus:bg-green-50 focus:text-green-900">Raichur</SelectItem>
+                                                <SelectItem value="mandya" className="focus:bg-green-50 focus:text-green-900">Mandya</SelectItem>
+                                                <SelectItem value="hassan" className="focus:bg-green-50 focus:text-green-900">Hassan</SelectItem>
+                                                <SelectItem value="guntur" className="focus:bg-green-50 focus:text-green-900">Guntur</SelectItem>
+                                                <SelectItem value="nashik" className="focus:bg-green-50 focus:text-green-900">Nashik</SelectItem>
+                                                <SelectItem value="ludhiana" className="focus:bg-green-50 focus:text-green-900">Ludhiana</SelectItem>
+                                                <SelectItem value="karnal" className="focus:bg-green-50 focus:text-green-900">Karnal</SelectItem>
+                                                <SelectItem value="thanjavur" className="focus:bg-green-50 focus:text-green-900">Thanjavur</SelectItem>
+                                                <SelectItem value="vidisha" className="focus:bg-green-50 focus:text-green-900">Vidisha</SelectItem>
+                                                <SelectItem value="nizamabad" className="focus:bg-green-50 focus:text-green-900">Nizamabad</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+
                                     <div className="space-y-2">
                                         <Label htmlFor="land_size" className="text-sm font-semibold text-gray-700">Land Size (Acres)</Label>
                                         <Input
@@ -132,18 +200,6 @@ export default function Dashboard() {
                                             placeholder="e.g. 5"
                                             value={formData.land_size_acres}
                                             onChange={(e) => handleChange("land_size_acres", e.target.value)}
-                                            className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
-                                        />
-                                    </div>
-
-                                    <div className="space-y-2">
-                                        <Label htmlFor="experience" className="text-sm font-semibold text-gray-700">Farming Experience (Years)</Label>
-                                        <Input
-                                            id="experience"
-                                            type="number"
-                                            placeholder="e.g. 10"
-                                            value={formData.experience_years}
-                                            onChange={(e) => handleChange("experience_years", e.target.value)}
                                             className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
                                         />
                                     </div>
@@ -205,19 +261,30 @@ export default function Dashboard() {
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <Label htmlFor="purpose" className="text-sm font-semibold text-gray-700">Loan Purpose</Label>
-                                    <Select onValueChange={(val) => handleChange("loan_purpose", val)}>
-                                        <SelectTrigger id="purpose" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
-                                            <SelectValue placeholder="Select loan purpose" />
-                                        </SelectTrigger>
-                                        <SelectContent className="!bg-white !text-gray-900">
-                                            <SelectItem value="seeds" className="focus:bg-green-50 focus:text-green-900">Seeds & Fertilizers</SelectItem>
-                                            <SelectItem value="equipment" className="focus:bg-green-50 focus:text-green-900">Farm Equipment</SelectItem>
-                                            <SelectItem value="irrigation" className="focus:bg-green-50 focus:text-green-900">Irrigation Infrastructure</SelectItem>
-                                            <SelectItem value="labour" className="focus:bg-green-50 focus:text-green-900">Labour Costs</SelectItem>
-                                        </SelectContent>
-                                    </Select>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="experience" className="text-sm font-semibold text-gray-700">Farming Experience (Years)</Label>
+                                        <Input
+                                            id="experience"
+                                            type="number"
+                                            placeholder="e.g. 10"
+                                            value={formData.experience_years}
+                                            onChange={(e) => handleChange("experience_years", e.target.value)}
+                                            className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="purpose" className="text-sm font-semibold text-gray-700">Loan Purpose</Label>
+                                        <Select onValueChange={(val) => handleChange("loan_purpose", val)}>
+                                            <SelectTrigger id="purpose" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                                <SelectValue placeholder="Select loan purpose" />
+                                            </SelectTrigger>
+                                            <SelectContent className="!bg-white !text-gray-900">
+                                                <SelectItem value="agri_input" className="focus:bg-green-50 focus:text-green-900">Agri Input</SelectItem>
+                                                <SelectItem value="agri_investment" className="focus:bg-green-50 focus:text-green-900">Agri Investment</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
                                 </div>
 
                                 {error && (
@@ -230,19 +297,78 @@ export default function Dashboard() {
                                     </Alert>
                                 )}
 
-                                {success && (
-                                    <Alert className="bg-green-50 text-green-900 border-green-200 [&>svg]:text-green-900">
-                                        <CheckCircle className="h-4 w-4" />
-                                        <AlertTitle>Success</AlertTitle>
-                                        <AlertDescription>
-                                            Credit assessment request submitted successfully!
-                                        </AlertDescription>
-                                    </Alert>
+                                {result && (
+                                    <div className="mt-6 p-4 rounded-lg bg-white border border-gray-200 space-y-4">
+                                        {/* Decision Header */}
+                                        <div className={`p-4 rounded-md flex items-center gap-3 ${result.decision?.decision === 'APPROVE' ? 'bg-green-50 text-green-800' :
+                                            result.decision?.decision === 'REVIEW' ? 'bg-yellow-50 text-yellow-800' :
+                                                'bg-red-50 text-red-800'
+                                            }`}>
+                                            {result.decision?.decision === 'APPROVE' ? <CheckCircle className="h-6 w-6" /> :
+                                                <AlertCircle className="h-6 w-6" />}
+                                            <div>
+                                                <h3 className="font-bold text-lg">{result.decision?.decision}</h3>
+                                                <p className="text-sm">Default Probability: {(result.decision?.default_probability * 100).toFixed(1)}%</p>
+                                            </div>
+                                        </div>
+
+                                        {/* Reasons (if any) */}
+                                        {result.decision?.key_reasons?.length > 0 && (
+                                            <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
+                                                <strong>Key Factors:</strong>
+                                                <ul className="list-disc pl-5 mt-1">
+                                                    {result.decision.key_reasons.map((reason: string, i: number) => (
+                                                        <li key={i}>{reason}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        {/* Optimized Plan */}
+                                        {result.optimized_plan && result.optimized_plan.optimized_amount > 0 && (
+                                            <div className="border-t pt-3">
+                                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                                    <Sprout className="h-4 w-4 text-green-600" />
+                                                    Recommended Loan Offer
+                                                </h4>
+                                                <p className="text-sm text-gray-600 mt-1">
+                                                    Based on your profile, we can safely offer:
+                                                </p>
+                                                <p className="text-2xl font-bold text-green-700 mt-1">
+                                                    ₹{result.optimized_plan.optimized_amount.toLocaleString()}
+                                                </p>
+                                                <p className="text-xs text-gray-400">
+                                                    Note: {result.optimized_plan.message}
+                                                </p>
+                                            </div>
+                                        )}
+
+                                        {/* Credit Booster */}
+                                        {result.credit_booster && result.credit_booster.length > 0 && (
+                                            <div className="border-t pt-3">
+                                                <h4 className="font-semibold text-blue-900 flex items-center gap-2">
+                                                    ⚡ Credit Score Booster
+                                                </h4>
+                                                <div className="space-y-2 mt-2">
+                                                    {result.credit_booster.map((tip: any, i: number) => (
+                                                        <div key={i} className="text-sm bg-blue-50 p-2 rounded text-blue-800">
+                                                            <span className="font-semibold uppercase">{tip.factor.replace('_', ' ')}</span>:
+                                                            Improve this to reduce risk by {Math.round(tip.risk_reduction * 100)}%
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
                                 )}
 
                                 <div className="pt-2">
-                                    <Button onClick={handleSubmit} className="w-full !bg-[#8dae9d] !hover:bg-[#7d9b8b] text-white h-12 text-base font-semibold shadow-none rounded-lg">
-                                        Start Credit Assessment
+                                    <Button
+                                        onClick={handleSubmit}
+                                        disabled={loading}
+                                        className="w-full !bg-[#8dae9d] !hover:bg-[#7d9b8b] text-white h-12 text-base font-semibold shadow-none rounded-lg disabled:opacity-70"
+                                    >
+                                        {loading ? "Analyzing..." : "Start Credit Assessment"}
                                     </Button>
                                 </div>
 

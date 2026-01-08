@@ -37,7 +37,7 @@ high_risk_input = enrich_input({
     "rainfall_deviation": REGION_CONTEXT["Raichur"]["rainfall_deviation"],
     "market_volatility": REGION_CONTEXT["Raichur"]["market_volatility"],
     "repayment_history": "poor",
-    "loan_purpose": "consumption",
+    "loan_purpose": "agri_input",
     "experience_years": 2
 })
 
@@ -57,16 +57,16 @@ if result["decision"] != "APPROVE":
 print_divider("MODERATE RISK BORROWER")
 
 moderate_input = enrich_input({
-    "land_size_acres": 2.5,
-    "crop_type": "rice",    # ✔ rice in kharif → low risk
-    "irrigation": "partial",
-    "soil_quality": REGION_CONTEXT["Hassan"]["soil_quality"],
-    "yield_variance": 0.5,
-    "rainfall_deviation": REGION_CONTEXT["Hassan"]["rainfall_deviation"],
-    "market_volatility": REGION_CONTEXT["Hassan"]["market_volatility"],
-    "repayment_history": "mixed",
-    "loan_purpose": "agri",
-    "experience_years": 6
+     "land_size_acres": 23,              # very large land
+    "crop_type": "cotton",
+    "irrigation": "assured",
+    "soil_quality": "good",
+    "yield_variance": 0.6,                # moderately high
+    "rainfall_deviation": 20,
+    "market_volatility": "high",          # cotton price risk
+    "repayment_history": "none",           # thin-file borrower
+    "loan_purpose": "agri_input",
+    "experience_years": 23
 })
 
 result = engine.assess(moderate_input)
