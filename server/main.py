@@ -92,6 +92,7 @@ async def assess_credit(data: AssessmentRequest):
     response = {
         "decision": assessment_result,
         "input_summary": model_input,
+        "loan_amount": data.loan_amount,
         "optimized_plan": None,
         "credit_booster": []
     }

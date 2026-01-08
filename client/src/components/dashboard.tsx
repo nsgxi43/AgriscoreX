@@ -1,5 +1,6 @@
+
 import { useState } from "react"
-import { Sprout, AlertCircle, CheckCircle } from "lucide-react"
+import { Sprout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -7,8 +8,11 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { CheckCircle, AlertCircle } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 export default function Dashboard() {
+    const navigate = useNavigate()
     const [loanAmount, setLoanAmount] = useState([50000])
     const [formData, setFormData] = useState({
         farmer_id: "",
@@ -20,12 +24,10 @@ export default function Dashboard() {
         location: "",
     })
     const [error, setError] = useState<string | null>(null)
-    const [result, setResult] = useState<any>(null)
     const [loading, setLoading] = useState(false)
 
     const handleSubmit = async () => {
         setError(null)
-        setResult(null)
 
         // Edge Case 1: Check for empty required fields
         const requiredFields = [
@@ -43,7 +45,7 @@ export default function Dashboard() {
             .map(field => field.label)
 
         if (missingFields.length > 0) {
-            setError(`Please fill in the following required fields: ${missingFields.join(", ")}`)
+            setError(`Please fill in the following required fields: ${missingFields.join(", ")} `)
             return
         }
 
@@ -111,7 +113,8 @@ export default function Dashboard() {
 
             const data = await response.json()
             console.log("✅ [Frontend] Success data:", data)
-            setResult(data)
+            // Navigate to report page with data
+            navigate("/report", { state: data })
 
         } catch (err: any) {
             console.error("🔥 [Frontend] Fetch error:", err)
@@ -298,70 +301,7 @@ export default function Dashboard() {
                                     </Alert>
                                 )}
 
-                                {result && (
-                                    <div className="mt-6 p-4 rounded-lg bg-white border border-gray-200 space-y-4">
-                                        {/* Decision Header */}
-                                        <div className={`p-4 rounded-md flex items-center gap-3 ${result.decision?.decision === 'APPROVE' ? 'bg-green-50 text-green-800' :
-                                            result.decision?.decision === 'REVIEW' ? 'bg-yellow-50 text-yellow-800' :
-                                                'bg-red-50 text-red-800'
-                                            }`}>
-                                            {result.decision?.decision === 'APPROVE' ? <CheckCircle className="h-6 w-6" /> :
-                                                <AlertCircle className="h-6 w-6" />}
-                                            <div>
-                                                <h3 className="font-bold text-lg">{result.decision?.decision}</h3>
-                                                <p className="text-sm">Default Probability: {(result.decision?.default_probability * 100).toFixed(1)}%</p>
-                                            </div>
-                                        </div>
 
-                                        {/* Reasons (if any) */}
-                                        {result.decision?.key_reasons?.length > 0 && (
-                                            <div className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
-                                                <strong>Key Factors:</strong>
-                                                <ul className="list-disc pl-5 mt-1">
-                                                    {result.decision.key_reasons.map((reason: string, i: number) => (
-                                                        <li key={i}>{reason}</li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        )}
-
-                                        {/* Optimized Plan */}
-                                        {result.optimized_plan && result.optimized_plan.optimized_amount > 0 && (
-                                            <div className="border-t pt-3">
-                                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
-                                                    <Sprout className="h-4 w-4 text-green-600" />
-                                                    Recommended Loan Offer
-                                                </h4>
-                                                <p className="text-sm text-gray-600 mt-1">
-                                                    Based on your profile, we can safely offer:
-                                                </p>
-                                                <p className="text-2xl font-bold text-green-700 mt-1">
-                                                    ₹{result.optimized_plan.optimized_amount.toLocaleString()}
-                                                </p>
-                                                <p className="text-xs text-gray-400">
-                                                    Note: {result.optimized_plan.message}
-                                                </p>
-                                            </div>
-                                        )}
-
-                                        {/* Credit Booster */}
-                                        {result.credit_booster && result.credit_booster.length > 0 && (
-                                            <div className="border-t pt-3">
-                                                <h4 className="font-semibold text-blue-900 flex items-center gap-2">
-                                                    ⚡ Credit Score Booster
-                                                </h4>
-                                                <div className="space-y-2 mt-2">
-                                                    {result.credit_booster.map((tip: any, i: number) => (
-                                                        <div key={i} className="text-sm bg-blue-50 p-2 rounded text-blue-800">
-                                                            <span className="font-semibold uppercase">{tip.factor.replace('_', ' ')}</span>:
-                                                            Improve this to reduce risk by {(tip.risk_reduction * 100).toFixed(1)}%
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
 
                                 <div className="pt-2">
                                     <Button

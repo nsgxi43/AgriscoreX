@@ -1,8 +1,15 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "@/components/dashboard";
+import Report from "@/components/Report";
 
 function App() {
   return (
-    <Dashboard />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/report" element={<Report />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

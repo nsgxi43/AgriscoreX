@@ -61,9 +61,9 @@ class CreditBooster:
                 if new_risk < base_risk:
                     suggestions.append({
                         "factor": feature,
-                        "current_risk": round(base_risk, 3),
-                        "improved_risk": round(new_risk, 3),
-                        "risk_reduction": round(base_risk - new_risk, 3)
+                        "current_risk": base_risk,
+                        "improved_risk": new_risk,
+                        "risk_reduction": base_risk - new_risk
                     })
 
             if len(suggestions) == top_k:
