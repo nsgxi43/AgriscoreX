@@ -89,9 +89,31 @@ async def assess_credit(data: AssessmentRequest):
     # 5. Run Assessment
     assessment_result = engine.assess(model_input)
     
+    # Map City to State
+    CITY_TO_STATE = {
+        "Hassan": "Karnataka",
+        "Raichur": "Karnataka",
+        "Mandya": "Karnataka",
+        "Guntur": "Andhra Pradesh",
+        "Nashik": "Maharashtra",
+        "Ludhiana": "Punjab",
+        "Karnal": "Haryana",
+        "Thanjavur": "Tamil Nadu",
+        "Vidisha": "Madhya Pradesh",
+        "Nizamabad": "Telangana"
+    }
+
+    # Enrich input_summary for frontend display
+    summary_payload = model_input.copy()
+    summary_payload.update({
+        "farmer_id": data.farmer_id,
+        "city": city_key,
+        "state": CITY_TO_STATE.get(city_key, "Unknown")
+    })
+
     response = {
         "decision": assessment_result,
-        "input_summary": model_input,
+        "input_summary": summary_payload,
         "loan_amount": data.loan_amount,
         "optimized_plan": None,
         "credit_booster": []
