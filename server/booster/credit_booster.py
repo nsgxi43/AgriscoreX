@@ -46,7 +46,7 @@ class CreditBooster:
         suggestions = []
 
         for feature, impact in risky_features:
-            if feature in ["repayment_history", "irrigation", "loan_purpose"]:
+            if feature in ["repayment_history", "irrigation", "loan_purpose", "soil_quality", "market_volatility", "crop_season_risk"]:
                 improved_input = input_data.copy()
 
                 if feature == "repayment_history":
@@ -55,15 +55,24 @@ class CreditBooster:
                     improved_input[feature] = "assured"
                 elif feature == "loan_purpose":
                     improved_input[feature] = "productive"
+                elif feature == "soil_quality":
+                    improved_input[feature] = "good"  # Suggest Soil Health Card
+                elif feature == "market_volatility":
+                    improved_input[feature] = "low"   # Suggest Forward Contracts/MSP
+                elif feature == "crop_season_risk":
+                    improved_input[feature] = "low"   # Suggest changing crop/season
 
                 new_risk = self.engine.predict_default_probability(improved_input)
 
                 if new_risk < base_risk:
+                    # Suggestions in raw format for Frontend Mapper
                     suggestions.append({
-                        "factor": feature,
+                        "factor": feature,  # Raw key for mapping
                         "current_risk": base_risk,
                         "improved_risk": new_risk,
-                        "risk_reduction": base_risk - new_risk
+                        "risk_reduction": base_risk - new_risk,
+                        # Extra metadata if needed
+                        "original_feature": feature
                     })
 
             if len(suggestions) == top_k:

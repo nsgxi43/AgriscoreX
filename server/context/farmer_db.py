@@ -38,9 +38,9 @@ FARMER_DB = {
 def get_farmer_history(farmer_id):
     """
     Returns the repayment history for a given Farmer ID.
-    If ID not found, defaults to 'none' (new borrower).
+    Returns None if ID is not found.
     """
     farmer = FARMER_DB.get(farmer_id)
     if farmer:
         return farmer["history"]
-    return "none"
+    return None

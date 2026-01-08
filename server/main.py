@@ -61,6 +61,8 @@ async def assess_credit(data: AssessmentRequest):
     
     # 2. Fetch Repayment History
     repayment_history = get_farmer_history(data.farmer_id)
+    if repayment_history is None:
+        raise HTTPException(status_code=400, detail=f"Farmer ID '{data.farmer_id}' not found in database.")
 
 
     # 3. Calculate Season Risk (Hardcoded 'kharif' as per demo script context)
@@ -80,6 +82,10 @@ async def assess_credit(data: AssessmentRequest):
         "repayment_history": repayment_history,
         "loan_purpose": data.loan_purpose.lower(),
         "experience_years": data.experience_years,
+        # New features added for Loan Stress analysis
+        "loan_amount": data.loan_amount,
+        "loan_amount_per_acre": data.loan_amount / data.land_size_acres,
+        "loan_to_experience_ratio": data.loan_amount / (data.experience_years + 1),
         # Derived
         "crop_season_risk": crop_season_risk
     }

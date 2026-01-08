@@ -20,12 +20,7 @@ def train():
     # Build pipeline
     model = Pipeline(steps=[
         ("preprocessor", get_preprocessor()),
-        ("classifier", LogisticRegression(
-    max_iter=1000,
-    C=0.2,
-    class_weight="balanced"
-)
-)
+        ("classifier", LogisticRegression(max_iter=1000))
     ])
 
     # Train
