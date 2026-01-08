@@ -201,18 +201,7 @@ export default function Report() {
                                         </div>
                                     </div>
 
-                                    <div className="mt-8 pt-6 border-t border-white/5 flex items-start gap-4">
-                                        <div className="p-3 bg-green-500/10 rounded-xl">
-                                            <TrendingUp className="h-6 w-6 text-green-400" />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-white font-bold text-lg">Solid Financial Standing</h4>
-                                            <p className="text-gray-400 text-sm mt-1">
-                                                This profile demonstrates strong repayment capacity matching the regional agricultural output patterns.
-                                                No significant credit boosters are needed at this time.
-                                            </p>
-                                        </div>
-                                    </div>
+
                                 </CardContent>
                             </Card>
                         </motion.div>
