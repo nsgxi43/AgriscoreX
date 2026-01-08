@@ -7,7 +7,11 @@ from context.crop_season_rules import get_crop_season_risk
 from context.farmer_db import get_farmer_history
 from booster.credit_booster import CreditBooster
 
-app = FastAPI()
+app = FastAPI(
+    title="AgriScore API",
+    description="Connect with our official API: [https://break2build.onrender.com/](https://break2build.onrender.com/)",
+    version="1.0.0"
+)
 
 # Allow CORS for frontend interaction
 app.add_middleware(
