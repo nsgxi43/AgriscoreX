@@ -39,36 +39,29 @@ class AssessmentRequest(BaseModel):
     location: str
     loan_amount: int
 
-def normalize_loan_purpose(user_choice):
-    mapping = {
-        "agri_input": "productive",
-        "agri_investment": "productive"
-    }
-    # Fallback just in case, though frontend is restricted
-    return mapping.get(user_choice, "productive")
 
 @app.post("/assess")
 async def assess_credit(data: AssessmentRequest):
-    print(f"📥 [Backend] Received Request: {data}")
+
 
     if not engine:
-        print("❌ [Backend] Engine is NOT initialized!")
+
         raise HTTPException(status_code=500, detail="Decision Engine not initialized")
 
     # 1. Normalize Inputs
     city_key = data.location.title() # e.g. "raichur" -> "Raichur"
-    print(f"📍 [Backend] Normalized City: {city_key}")
+
     
     if city_key not in REGION_CONTEXT:
-        print(f"❌ [Backend] City {city_key} not found in REGION_CONTEXT")
+
         raise HTTPException(status_code=400, detail=f"Location '{data.location}' not supported.")
 
     region_data = REGION_CONTEXT[city_key]
-    print(f"🌍 [Backend] Region Data: {region_data}")
+
     
     # 2. Fetch Repayment History
     repayment_history = get_farmer_history(data.farmer_id)
-    print(f"👤 [Backend] Farmer ID: {data.farmer_id} | History: {repayment_history}")
+
 
     # 3. Calculate Season Risk (Hardcoded 'kharif' as per demo script context)
     CURRENT_SEASON = "kharif" 
@@ -91,7 +84,7 @@ async def assess_credit(data: AssessmentRequest):
         "crop_season_risk": crop_season_risk
     }
     
-    print(f"🤖 [Backend] FINAL MODEL INPUT: {model_input}")
+
 
     # 5. Run Assessment
     assessment_result = engine.assess(model_input)

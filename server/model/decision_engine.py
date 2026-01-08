@@ -40,9 +40,9 @@ class DecisionEngine:
             reasons.append("Crop not suitable for current season")
 
         return {
-            "decision": decision,
+            "decision": "APPROVE" if default_prob < APPROVE_THRESHOLD else "REVIEW" if default_prob < 0.65 else "REJECT",
             "default_probability": round(default_prob, 3),
-            "key_reasons": reasons[:2]
+            "key_reasons": reasons
         }
 
     def optimize_loan_amount(

@@ -280,8 +280,9 @@ export default function Dashboard() {
                                                 <SelectValue placeholder="Select loan purpose" />
                                             </SelectTrigger>
                                             <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="agri_input" className="focus:bg-green-50 focus:text-green-900">Agri Input</SelectItem>
-                                                <SelectItem value="agri_investment" className="focus:bg-green-50 focus:text-green-900">Agri Investment</SelectItem>
+                                                <SelectItem value="productive" className="focus:bg-green-50 focus:text-green-900">Productive</SelectItem>
+                                                <SelectItem value="semi" className="focus:bg-green-50 focus:text-green-900">Semi-Productive</SelectItem>
+                                                <SelectItem value="consumption" className="focus:bg-green-50 focus:text-green-900">Consumption</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -353,7 +354,7 @@ export default function Dashboard() {
                                                     {result.credit_booster.map((tip: any, i: number) => (
                                                         <div key={i} className="text-sm bg-blue-50 p-2 rounded text-blue-800">
                                                             <span className="font-semibold uppercase">{tip.factor.replace('_', ' ')}</span>:
-                                                            Improve this to reduce risk by {Math.round(tip.risk_reduction * 100)}%
+                                                            Improve this to reduce risk by {(tip.risk_reduction * 100).toFixed(1)}%
                                                         </div>
                                                     ))}
                                                 </div>
