@@ -1,11 +1,12 @@
 import { useState } from "react"
-import { Sprout } from "lucide-react"
+import { Sprout, AlertCircle, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 export default function Dashboard() {
     const [loanAmount, setLoanAmount] = useState([50000])
@@ -16,21 +17,79 @@ export default function Dashboard() {
         loan_purpose: "",
         experience_years: "",
     })
+    const [error, setError] = useState<string | null>(null)
+    const [success, setSuccess] = useState<boolean>(false)
 
     const handleSubmit = () => {
+        setError(null)
+        setSuccess(false)
+
+        // Edge Case 1: Check for empty required fields
+        const requiredFields = [
+            { key: "land_size_acres", label: "Land Size" },
+            { key: "experience_years", label: "Farming Experience" },
+            { key: "crop_type", label: "Crop Type" },
+            { key: "irrigation", label: "Irrigation Type" },
+            { key: "loan_purpose", label: "Loan Purpose" }
+        ]
+
+        const missingFields = requiredFields
+            .filter(field => !formData[field.key as keyof typeof formData])
+            .map(field => field.label)
+
+        if (missingFields.length > 0) {
+            setError(`Please fill in the following required fields: ${missingFields.join(", ")}`)
+            return
+        }
+
+        // Edge Case 2: Validate Numeric Values
+        const landSize = Number(formData.land_size_acres)
+        const experience = Number(formData.experience_years)
+        const amount = loanAmount[0]
+
+        if (isNaN(landSize) || landSize <= 0) {
+            setError("Land size must be a valid positive number.")
+            return
+        }
+
+        if (isNaN(experience) || experience < 0) {
+            setError("Farming experience cannot be negative.")
+            return
+        }
+
+        // Edge Case 3: Logical Constraints
+        // Assuming reasonably, experience shouldn't exceed typical human working years (e.g., 80)
+        if (experience > 70) {
+            setError("Please verify the farming experience years; value seems unusually high.")
+            return
+        }
+
+        if (landSize > 10000) {
+            setError("Land size exceeds maximum eligible limit for this automated assessment.")
+            return
+        }
+
+        // Edge Case 4: Loan Amount Bounds (if manually entered via input)
+        if (amount < 1000 || amount > 500000) {
+            setError("Loan amount must be between ₹1,000 and ₹5,00,000.")
+            return
+        }
+
         const payload = {
             ...formData,
-            loan_amount: loanAmount[0],
-            land_size_acres: Number(formData.land_size_acres),
-            experience_years: Number(formData.experience_years),
+            loan_amount: amount,
+            land_size_acres: landSize,
+            experience_years: experience,
         }
+
         console.log("Submitting credit assessment request:", payload)
-        // Here you can pass 'payload' to your backend model
-        alert("Request Submitted! Check console for payload.");
+        setSuccess(true)
     }
 
     const handleChange = (field: string, value: string) => {
         setFormData(prev => ({ ...prev, [field]: value }))
+        // Clear error when user starts correcting
+        if (error) setError(null)
     }
 
     return (
@@ -98,11 +157,14 @@ export default function Dashboard() {
                                                 <SelectValue placeholder="Select crop type" />
                                             </SelectTrigger>
                                             <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="wheat" className="focus:bg-green-50 focus:text-green-900">Wheat</SelectItem>
                                                 <SelectItem value="rice" className="focus:bg-green-50 focus:text-green-900">Rice</SelectItem>
+                                                <SelectItem value="wheat" className="focus:bg-green-50 focus:text-green-900">Wheat</SelectItem>
+                                                <SelectItem value="maize" className="focus:bg-green-50 focus:text-green-900">Maize</SelectItem>
                                                 <SelectItem value="cotton" className="focus:bg-green-50 focus:text-green-900">Cotton</SelectItem>
                                                 <SelectItem value="sugarcane" className="focus:bg-green-50 focus:text-green-900">Sugarcane</SelectItem>
                                                 <SelectItem value="pulses" className="focus:bg-green-50 focus:text-green-900">Pulses</SelectItem>
+                                                <SelectItem value="millets" className="focus:bg-green-50 focus:text-green-900">Millets</SelectItem>
+                                                <SelectItem value="vegetables" className="focus:bg-green-50 focus:text-green-900">Vegetables</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -157,6 +219,26 @@ export default function Dashboard() {
                                         </SelectContent>
                                     </Select>
                                 </div>
+
+                                {error && (
+                                    <Alert variant="destructive" className="bg-red-50 text-red-900 border-red-200 [&>svg]:text-red-900">
+                                        <AlertCircle className="h-4 w-4" />
+                                        <AlertTitle>Validation Error</AlertTitle>
+                                        <AlertDescription>
+                                            {error}
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
+
+                                {success && (
+                                    <Alert className="bg-green-50 text-green-900 border-green-200 [&>svg]:text-green-900">
+                                        <CheckCircle className="h-4 w-4" />
+                                        <AlertTitle>Success</AlertTitle>
+                                        <AlertDescription>
+                                            Credit assessment request submitted successfully!
+                                        </AlertDescription>
+                                    </Alert>
+                                )}
 
                                 <div className="pt-2">
                                     <Button onClick={handleSubmit} className="w-full !bg-[#8dae9d] !hover:bg-[#7d9b8b] text-white h-12 text-base font-semibold shadow-none rounded-lg">
