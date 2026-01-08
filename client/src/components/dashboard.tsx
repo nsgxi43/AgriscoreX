@@ -131,168 +131,168 @@ export default function Dashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-[#f8f9fa] font-sans">
+        <div className="min-h-screen bg-[#0a0f1c] font-sans text-white selection:bg-green-500/30">
             {/* Header */}
-            <header className="border-b bg-white">
-                <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+            <header className="border-b border-white/5 bg-[#0a0f1c]/80 backdrop-blur-md sticky top-0 z-50">
+                <div className="container mx-auto flex h-14 items-center justify-between px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#e6f4ea]">
-                            <Sprout className="h-6 w-6 text-[#1e4620]" />
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-500/10 ring-1 ring-green-500/20">
+                            <Sprout className="h-4 w-4 text-green-400" />
                         </div>
-                        <div>
-                            <h1 className="text-xl font-bold tracking-tight text-gray-900">AgriScore</h1>
-                            <p className="text-xs font-medium text-gray-500">Smart Agricultural Credit Assessment</p>
+                        <div className="flex flex-col">
+                            <h1 className="text-lg font-bold tracking-tight text-white leading-none">AgriScore</h1>
+                            <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wider mt-0.5">Credit Assessment</p>
                         </div>
                     </div>
                 </div>
             </header>
 
             <main className="container mx-auto py-8 px-4 sm:px-6 lg:px-8">
-                <div className="grid gap-6 lg:grid-cols-3">
+                <div className="max-w-4xl mx-auto">
 
                     {/* Left Column: Form */}
-                    <div className="lg:col-span-3">
-                        <Card className="h-full border border-gray-100 shadow-sm">
-                            <CardHeader className="pb-4">
-                                <CardTitle className="text-2xl font-bold text-gray-900">Credit Assessment Request</CardTitle>
-                                <CardDescription className="text-gray-500">
+                    <div className="">
+                        <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
+                            <CardHeader className="pb-6 border-b border-white/5">
+                                <CardTitle className="text-2xl font-bold text-white">Credit Assessment Request</CardTitle>
+                                <CardDescription className="text-gray-400">
                                     Enter farming details to assess creditworthiness and determine eligible loan amount
                                 </CardDescription>
                             </CardHeader>
-                            <CardContent className="space-y-6">
+                            <CardContent className="space-y-8 p-8">
 
-                                <div className="space-y-2">
-                                    <Label htmlFor="farmer_id" className="text-sm font-semibold text-gray-700">Farmer ID</Label>
+                                <div className="space-y-2.5">
+                                    <Label htmlFor="farmer_id" className="text-sm font-semibold text-gray-300">Farmer ID</Label>
                                     <Input
                                         id="farmer_id"
                                         placeholder="e.g. KC1-1001"
                                         value={formData.farmer_id}
                                         onChange={(e) => handleChange("farmer_id", e.target.value)}
-                                        className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                        className="h-12 !bg-[#0a0f1c] border-white/10 !text-white placeholder:text-gray-600 focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
                                     />
                                     <p className="text-xs text-gray-500">Enter your Kisan Card ID</p>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="location" className="text-sm font-semibold text-gray-700">Location</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="location" className="text-sm font-semibold text-gray-300">Location</Label>
                                         <Select onValueChange={(val) => handleChange("location", val)}>
-                                            <SelectTrigger id="location" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                            <SelectTrigger id="location" className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl">
                                                 <SelectValue placeholder="Select location" />
                                             </SelectTrigger>
-                                            <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="raichur" className="focus:bg-green-50 focus:text-green-900">Raichur</SelectItem>
-                                                <SelectItem value="mandya" className="focus:bg-green-50 focus:text-green-900">Mandya</SelectItem>
-                                                <SelectItem value="hassan" className="focus:bg-green-50 focus:text-green-900">Hassan</SelectItem>
-                                                <SelectItem value="guntur" className="focus:bg-green-50 focus:text-green-900">Guntur</SelectItem>
-                                                <SelectItem value="nashik" className="focus:bg-green-50 focus:text-green-900">Nashik</SelectItem>
-                                                <SelectItem value="ludhiana" className="focus:bg-green-50 focus:text-green-900">Ludhiana</SelectItem>
-                                                <SelectItem value="karnal" className="focus:bg-green-50 focus:text-green-900">Karnal</SelectItem>
-                                                <SelectItem value="thanjavur" className="focus:bg-green-50 focus:text-green-900">Thanjavur</SelectItem>
-                                                <SelectItem value="vidisha" className="focus:bg-green-50 focus:text-green-900">Vidisha</SelectItem>
-                                                <SelectItem value="nizamabad" className="focus:bg-green-50 focus:text-green-900">Nizamabad</SelectItem>
+                                            <SelectContent className="bg-[#161b2c] border-white/10 text-white">
+                                                <SelectItem value="raichur" className="focus:bg-green-500/20 focus:text-green-400">Raichur</SelectItem>
+                                                <SelectItem value="mandya" className="focus:bg-green-500/20 focus:text-green-400">Mandya</SelectItem>
+                                                <SelectItem value="hassan" className="focus:bg-green-500/20 focus:text-green-400">Hassan</SelectItem>
+                                                <SelectItem value="guntur" className="focus:bg-green-500/20 focus:text-green-400">Guntur</SelectItem>
+                                                <SelectItem value="nashik" className="focus:bg-green-500/20 focus:text-green-400">Nashik</SelectItem>
+                                                <SelectItem value="ludhiana" className="focus:bg-green-500/20 focus:text-green-400">Ludhiana</SelectItem>
+                                                <SelectItem value="karnal" className="focus:bg-green-500/20 focus:text-green-400">Karnal</SelectItem>
+                                                <SelectItem value="thanjavur" className="focus:bg-green-500/20 focus:text-green-400">Thanjavur</SelectItem>
+                                                <SelectItem value="vidisha" className="focus:bg-green-500/20 focus:text-green-400">Vidisha</SelectItem>
+                                                <SelectItem value="nizamabad" className="focus:bg-green-500/20 focus:text-green-400">Nizamabad</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="land_size" className="text-sm font-semibold text-gray-700">Land Size (Acres)</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="land_size" className="text-sm font-semibold text-gray-300">Land Size (Acres)</Label>
                                         <Input
                                             id="land_size"
                                             type="number"
                                             placeholder="e.g. 5"
                                             value={formData.land_size_acres}
                                             onChange={(e) => handleChange("land_size_acres", e.target.value)}
-                                            className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                            className="h-12 !bg-[#0a0f1c] border-white/10 !text-white placeholder:text-gray-600 focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="crop_type" className="text-sm font-semibold text-gray-700">Crop Type</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="crop_type" className="text-sm font-semibold text-gray-300">Crop Type</Label>
                                         <Select onValueChange={(val) => handleChange("crop_type", val)}>
-                                            <SelectTrigger id="crop_type" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                            <SelectTrigger id="crop_type" className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl">
                                                 <SelectValue placeholder="Select crop type" />
                                             </SelectTrigger>
-                                            <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="rice" className="focus:bg-green-50 focus:text-green-900">Rice</SelectItem>
-                                                <SelectItem value="wheat" className="focus:bg-green-50 focus:text-green-900">Wheat</SelectItem>
-                                                <SelectItem value="maize" className="focus:bg-green-50 focus:text-green-900">Maize</SelectItem>
-                                                <SelectItem value="cotton" className="focus:bg-green-50 focus:text-green-900">Cotton</SelectItem>
-                                                <SelectItem value="sugarcane" className="focus:bg-green-50 focus:text-green-900">Sugarcane</SelectItem>
-                                                <SelectItem value="pulses" className="focus:bg-green-50 focus:text-green-900">Pulses</SelectItem>
-                                                <SelectItem value="millets" className="focus:bg-green-50 focus:text-green-900">Millets</SelectItem>
-                                                <SelectItem value="vegetables" className="focus:bg-green-50 focus:text-green-900">Vegetables</SelectItem>
+                                            <SelectContent className="bg-[#161b2c] border-white/10 text-white">
+                                                <SelectItem value="rice" className="focus:bg-green-500/20 focus:text-green-400">Rice</SelectItem>
+                                                <SelectItem value="wheat" className="focus:bg-green-500/20 focus:text-green-400">Wheat</SelectItem>
+                                                <SelectItem value="maize" className="focus:bg-green-500/20 focus:text-green-400">Maize</SelectItem>
+                                                <SelectItem value="cotton" className="focus:bg-green-500/20 focus:text-green-400">Cotton</SelectItem>
+                                                <SelectItem value="sugarcane" className="focus:bg-green-500/20 focus:text-green-400">Sugarcane</SelectItem>
+                                                <SelectItem value="pulses" className="focus:bg-green-500/20 focus:text-green-400">Pulses</SelectItem>
+                                                <SelectItem value="millets" className="focus:bg-green-500/20 focus:text-green-400">Millets</SelectItem>
+                                                <SelectItem value="vegetables" className="focus:bg-green-500/20 focus:text-green-400">Vegetables</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
 
-                                    <div className="space-y-2">
-                                        <Label htmlFor="irrigation" className="text-sm font-semibold text-gray-700">Irrigation Type</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="irrigation" className="text-sm font-semibold text-gray-300">Irrigation Type</Label>
                                         <Select onValueChange={(val) => handleChange("irrigation", val)}>
-                                            <SelectTrigger id="irrigation" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                            <SelectTrigger id="irrigation" className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl">
                                                 <SelectValue placeholder="Select irrigation" />
                                             </SelectTrigger>
-                                            <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="rainfed" className="focus:bg-green-50 focus:text-green-900">Rainfed</SelectItem>
-                                                <SelectItem value="assured" className="focus:bg-green-50 focus:text-green-900">Assured</SelectItem>
-                                                <SelectItem value="partial" className="focus:bg-green-50 focus:text-green-900">Partial</SelectItem>
+                                            <SelectContent className="bg-[#161b2c] border-white/10 text-white">
+                                                <SelectItem value="rainfed" className="focus:bg-green-500/20 focus:text-green-400">Rainfed</SelectItem>
+                                                <SelectItem value="assured" className="focus:bg-green-500/20 focus:text-green-400">Assured</SelectItem>
+                                                <SelectItem value="partial" className="focus:bg-green-500/20 focus:text-green-400">Partial</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
                                 </div>
 
-                                <div className="space-y-4">
+                                <div className="space-y-4 pt-2">
                                     <div className="flex justify-between items-center">
-                                        <Label htmlFor="loan-amount" className="text-sm font-semibold text-gray-700">Requested Loan Amount (₹)</Label>
-                                        <span className="text-sm font-medium text-gray-900">₹{loanAmount[0].toLocaleString()}</span>
+                                        <Label htmlFor="loan-amount" className="text-sm font-semibold text-gray-300">Requested Loan Amount (₹)</Label>
+                                        <span className="text-lg font-bold text-green-400">₹{loanAmount[0].toLocaleString()}</span>
                                     </div>
                                     <Input
                                         id="loan-amount"
                                         type="number"
                                         value={loanAmount[0]}
                                         onChange={(e) => setLoanAmount([Number(e.target.value)])}
-                                        className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                        className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
                                     />
                                     <Slider
                                         value={loanAmount}
                                         onValueChange={setLoanAmount}
                                         max={500000}
                                         step={1000}
-                                        className="py-2 [&_[data-slot=slider-range]]:bg-[#8dae9d] [&_[data-slot=slider-thumb]]:border-[#8dae9d] [&_[data-slot=slider-thumb]]:focus-visible:ring-[#8dae9d]/30"
+                                        className="py-2 [&_[data-slot=slider-range]]:bg-green-500 [&_[data-slot=slider-thumb]]:border-green-500 [&_[data-slot=slider-thumb]]:bg-white"
                                     />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                    <div className="space-y-2">
-                                        <Label htmlFor="experience" className="text-sm font-semibold text-gray-700">Farming Experience (Years)</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="experience" className="text-sm font-semibold text-gray-300">Farming Experience (Years)</Label>
                                         <Input
                                             id="experience"
                                             type="number"
                                             placeholder="e.g. 10"
                                             value={formData.experience_years}
                                             onChange={(e) => handleChange("experience_years", e.target.value)}
-                                            className="h-11 !bg-white border-gray-200 !text-gray-900 placeholder:text-gray-400 focus-visible:ring-green-600/20 focus-visible:border-green-600"
+                                            className="h-12 !bg-[#0a0f1c] border-white/10 !text-white placeholder:text-gray-600 focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
                                         />
                                     </div>
-                                    <div className="space-y-2">
-                                        <Label htmlFor="purpose" className="text-sm font-semibold text-gray-700">Loan Purpose</Label>
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="purpose" className="text-sm font-semibold text-gray-300">Loan Purpose</Label>
                                         <Select onValueChange={(val) => handleChange("loan_purpose", val)}>
-                                            <SelectTrigger id="purpose" className="h-11 !bg-white border-gray-200 !text-gray-900 focus-visible:ring-green-600/20 focus-visible:border-green-600">
+                                            <SelectTrigger id="purpose" className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl">
                                                 <SelectValue placeholder="Select loan purpose" />
                                             </SelectTrigger>
-                                            <SelectContent className="!bg-white !text-gray-900">
-                                                <SelectItem value="productive" className="focus:bg-green-50 focus:text-green-900">Productive</SelectItem>
-                                                <SelectItem value="semi" className="focus:bg-green-50 focus:text-green-900">Semi-Productive</SelectItem>
-                                                <SelectItem value="consumption" className="focus:bg-green-50 focus:text-green-900">Consumption</SelectItem>
+                                            <SelectContent className="bg-[#161b2c] border-white/10 text-white">
+                                                <SelectItem value="productive" className="focus:bg-green-500/20 focus:text-green-400">Productive</SelectItem>
+                                                <SelectItem value="semi" className="focus:bg-green-500/20 focus:text-green-400">Semi-Productive</SelectItem>
+                                                <SelectItem value="consumption" className="focus:bg-green-500/20 focus:text-green-400">Consumption</SelectItem>
                                             </SelectContent>
                                         </Select>
                                     </div>
                                 </div>
 
                                 {error && (
-                                    <Alert variant="destructive" className="bg-red-50 text-red-900 border-red-200 [&>svg]:text-red-900">
+                                    <Alert variant="destructive" className="bg-red-500/10 text-red-400 border-red-500/20 [&>svg]:text-red-400">
                                         <AlertCircle className="h-4 w-4" />
                                         <AlertTitle>Validation Error</AlertTitle>
                                         <AlertDescription>
@@ -301,15 +301,13 @@ export default function Dashboard() {
                                     </Alert>
                                 )}
 
-
-
-                                <div className="pt-2">
+                                <div className="pt-4">
                                     <Button
                                         onClick={handleSubmit}
                                         disabled={loading}
-                                        className="w-full !bg-[#8dae9d] !hover:bg-[#7d9b8b] text-white h-12 text-base font-semibold shadow-none rounded-lg disabled:opacity-70"
+                                        className="w-full !bg-green-600 !hover:bg-green-700 text-white h-14 text-lg font-bold shadow-lg shadow-green-900/20 rounded-xl disabled:opacity-50 transition-all hover:scale-[1.01]"
                                     >
-                                        {loading ? "Analyzing..." : "Start Credit Assessment"}
+                                        {loading ? "Analyzing Profile..." : "Analyze Credit Profile"}
                                     </Button>
                                 </div>
 
