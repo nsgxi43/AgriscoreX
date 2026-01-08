@@ -2,9 +2,10 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts"
-import { ArrowLeft, Check, AlertTriangle, X, TrendingUp, DollarSign } from "lucide-react"
+import { ArrowLeft, Check, AlertTriangle, X, TrendingUp, DollarSign, Droplets, Sprout, Calendar } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { CREDIT_ACTION_MAP, mapBoosterTip } from "@/lib/CreditBoosterMapper"
 
 export default function Report() {
     const location = useLocation()
@@ -105,7 +106,7 @@ export default function Report() {
                                                 paddingAngle={0}
                                                 stroke="none"
                                             >
-                                                <Cell key="risk" fill={riskPercentage > 50 ? '#ef4444' : '#22c55e'} />
+                                                <Cell key="risk" fill={riskLevel === 'REJECT' ? '#ef4444' : riskLevel === 'REVIEW' ? '#eab308' : '#22c55e'} />
                                                 <Cell key="safe" fill="#2d3748" />
                                             </Pie>
                                         </PieChart>
@@ -168,7 +169,7 @@ export default function Report() {
                             <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                 <CardHeader className="border-b border-white/5 pb-4">
                                     <CardTitle className="text-xl font-bold text-gray-100 flex items-center gap-2">
-                                        <DollarSign className="h-5 w-5 text-green-400" />
+
                                         Application Summary & Approved Details
                                     </CardTitle>
                                 </CardHeader>
@@ -215,7 +216,7 @@ export default function Report() {
                                 <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                     <CardHeader className="border-b border-white/5 pb-4">
                                         <CardTitle className="text-xl font-bold text-gray-100 flex items-center gap-2">
-                                            <DollarSign className="h-5 w-5 text-yellow-500" />
+
                                             Risk Factors & Offer
                                         </CardTitle>
                                     </CardHeader>
@@ -224,18 +225,18 @@ export default function Report() {
                                         <div className="bg-[#0f1322] rounded-2xl p-6 border border-white/5">
                                             <div className="flex justify-between items-end">
                                                 <div>
-                                                    <p className="text-xs text-green-400 uppercase tracking-wider font-bold">Safe Limit</p>
-                                                    <div className="text-3xl font-extrabold text-white mt-1">
+                                                    <p className="text-2xl text-green-400 uppercase tracking-wider font-bold">Safe Limit</p>
+                                                    <div className="text-5xl font-extrabold text-white mt-1">
                                                         ₹{(optimized_plan?.optimized_amount || loan_amount).toLocaleString()}
                                                     </div>
                                                 </div>
                                                 <div className="text-right">
-                                                    <p className="text-xs text-gray-500 mb-1">Requested</p>
-                                                    <p className="font-bold text-gray-600 line-through decoration-gray-500 decoration-2">₹{loan_amount.toLocaleString()}</p>
+                                                    <p className="font-bold text-lg text-gray-500 mb-1">Requested</p>
+                                                    <p className="text-3xl font-bold text-gray-600 line-through decoration-gray-500 decoration-2 ">₹{loan_amount.toLocaleString()}</p>
                                                 </div>
                                             </div>
                                             {optimized_plan?.message && (
-                                                <p className="text-sm text-yellow-200/80 mt-3 font-medium border-t border-white/5 pt-3">
+                                                <p className="text-lg text-yellow-200/80 mt-3 font-medium border-t border-white/5 pt-3">
                                                     {optimized_plan.message}
                                                 </p>
                                             )}
@@ -255,46 +256,56 @@ export default function Report() {
                                                 </ul>
                                             ) : (
                                                 <div className="p-4 bg-green-500/10 border border-green-500/20 rounded-xl text-green-300 font-medium flex items-center gap-3">
-                                                    <Check className="h-5 w-5 text-green-400" />
+
                                                     No critical risk factors identified.
                                                 </div>
                                             )}
-                                        </div>
+                                        </div>loan
                                     </CardContent>
                                 </Card>
                             </motion.div>
 
                             {/* Grid 4: Credit Booster */}
                             <motion.div variants={item} className="h-full">
-                                <Card className="h-full border-none shadow-2xl shadow-green-900/10 bg-gradient-to-br from-green-900 via-[#064e3b] to-[#022c22] text-white rounded-3xl overflow-hidden">
+                                <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                     <CardHeader className="pb-4">
                                         <CardTitle className="text-xl font-bold flex items-center gap-3 text-white">
-                                            <TrendingUp className="h-5 w-5 text-green-300" />
+
                                             Improvement Plan
                                         </CardTitle>
                                     </CardHeader>
                                     <CardContent className="space-y-4">
                                         {credit_booster.length > 0 ? (
-                                            credit_booster.map((tip: any, i: number) => (
-                                                <div key={i} className="bg-white/5 backdrop-blur-md p-5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                                                    <div className="flex justify-between items-start mb-2">
-                                                        <h5 className="font-bold text-green-200 uppercase tracking-wider text-[10px]">
-                                                            {tip.factor.replace('_', ' ')}
-                                                        </h5>
-                                                        <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                                            -{(tip.risk_reduction * 100).toFixed(1)}% Risk
-                                                        </span>
+                                            credit_booster.map((tip: any, i: number) => {
+                                                const mapped = mapBoosterTip(tip)
+
+
+
+                                                return (
+                                                    <div key={i} className="bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                                                        <div className="flex items-start justify-between mb-4">
+                                                            <div className="flex items-center gap-4 text-white">
+                                                                <h5 className="font-bold text-lg ">
+                                                                    {mapped.title}
+                                                                </h5>
+                                                            </div>
+                                                            <span className="bg-green-700/80 text-white text-xs font-bold px-3 py-1 rounded-full border border-green-600">
+                                                                +{(mapped.improvement * 100).toFixed(1)}% Approval
+                                                            </span>
+                                                        </div>
+                                                        <p className="text-base font-medium text-gray-200 leading-relaxed pl-1">
+                                                            {mapped.description}
+                                                        </p>
+                                                        <div className="mt-5 text-sm bg-black/20 p-3 rounded-lg border border-white/5 text-green-300 font-mono flex items-center gap-3">
+                                                            <span className="opacity-70">Current Risk: <span className="text-white font-bold">{mapped.currentRisk}</span></span>
+                                                            <span className="opacity-50">→</span>
+                                                            <span className="text-green-400 font-bold">
+                                                                After Improvement: {mapped.improvedRisk}
+                                                            </span>
+                                                        </div>
                                                     </div>
-                                                    <p className="font-medium text-md leading-snug text-white/90">
-                                                        Optimize <span className="text-white font-bold">{tip.factor}</span> strategy.
-                                                    </p>
-                                                    <div className="mt-3 flex items-center gap-2 text-[10px] text-green-200/50 font-mono">
-                                                        <span>Current: {tip.current_risk}</span>
-                                                        <span>→</span>
-                                                        <span className="text-green-300">Target: {tip.improved_risk}</span>
-                                                    </div>
-                                                </div>
-                                            ))
+                                                )
+                                            })
                                         ) : (
                                             <div className="h-full flex flex-col items-center justify-center text-center p-6 opacity-60">
                                                 <Check className="h-12 w-12 mb-4 text-green-400" />
@@ -311,7 +322,7 @@ export default function Report() {
                     {/* CASE: REJECT - Combine Grid 3 & 4 into One Full Width Credit Booster */}
                     {riskLevel === 'REJECT' && (
                         <motion.div variants={item} className="h-full md:col-span-2">
-                            <Card className="h-full border-none shadow-2xl shadow-red-900/10 bg-gradient-to-br from-red-900 via-[#7f1d1d] to-[#450a0a] text-white rounded-3xl overflow-hidden">
+                            <Card className="h-full border border-white/5 shadow-2xl shadow-black/40 bg-[#161b2c] rounded-3xl overflow-hidden">
                                 <CardHeader className="pb-4">
                                     <CardTitle className="text-xl font-bold flex items-center gap-3 text-white">
                                         <TrendingUp className="h-5 w-5 text-red-300" />
@@ -320,33 +331,39 @@ export default function Report() {
                                 </CardHeader>
                                 <CardContent>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        {credit_booster.length > 0 ? (
-                                            credit_booster.map((tip: any, i: number) => (
-                                                <div key={i} className="bg-white/5 backdrop-blur-md p-5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                                                    <div className="flex justify-between items-start mb-2">
-                                                        <h5 className="font-bold text-red-200 uppercase tracking-wider text-[10px]">
-                                                            {tip.factor.replace('_', ' ')}
-                                                        </h5>
-                                                        <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                                                            -{(tip.risk_reduction * 100).toFixed(1)}% Risk
+                                        {credit_booster.map((tip: any, i: number) => {
+                                            const mapped = mapBoosterTip(tip)
+                                            return (
+                                                <div
+                                                    key={i}
+                                                    className="bg-white/5 p-6 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors"
+                                                >
+                                                    <div className="flex items-start justify-between mb-4">
+                                                        <div className="flex items-center gap-4">
+                                                            <h5 className="font-bold  text-lg">
+                                                                {mapped.title}
+                                                            </h5>
+                                                        </div>
+
+                                                        <span className="bg-green-700/80 text-white text-xs font-bold px-3 py-1 rounded-full border border-green-600">
+                                                            +{(mapped.improvement * 100).toFixed(1)}% Approval
                                                         </span>
                                                     </div>
-                                                    <p className="font-medium text-md leading-snug text-white/90">
-                                                        Significant risk reduction possible by addressing <span className="text-white font-bold">{tip.factor}</span>.
+
+                                                    <p className="text-base font-medium text-gray-200 leading-relaxed pl-1">
+                                                        {mapped.description}
                                                     </p>
-                                                    <div className="mt-3 flex items-center gap-2 text-[10px] text-red-200/50 font-mono">
-                                                        <span>Current: {tip.current_risk}</span>
-                                                        <span>→</span>
-                                                        <span className="text-red-300">Target: {tip.improved_risk}</span>
+
+                                                    <div className="mt-5 text-sm bg-black/20 p-3 rounded-lg border border-white/5 text-green-300 font-mono flex items-center gap-3">
+                                                        <span className="opacity-70">Current Risk: <span className="text-white font-bold">{mapped.currentRisk}</span></span>
+                                                        <span className="opacity-50">→</span>
+                                                        <span className="text-green-400 font-bold">
+                                                            After Improvement: {mapped.improvedRisk}
+                                                        </span>
                                                     </div>
                                                 </div>
-                                            ))
-                                        ) : (
-                                            <div className="col-span-2 flex flex-col items-center justify-center text-center p-6 opacity-60">
-                                                <p className="text-xl font-bold">Comprehensive Review Required</p>
-                                                <p>Please contact branch manager for manual assessment.</p>
-                                            </div>
-                                        )}
+                                            )
+                                        })}
                                     </div>
                                 </CardContent>
                             </Card>

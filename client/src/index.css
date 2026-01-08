@@ -191,3 +191,10 @@ button:focus-visible {
     @apply bg-background text-foreground;
   }
 }
+
+/* Darken the number input spin buttons */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  filter: invert(1);
+  cursor: pointer;
+}

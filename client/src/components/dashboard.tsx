@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { CheckCircle, AlertCircle } from "lucide-react"
+import { AlertCircle } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 
 export default function Dashboard() {
@@ -52,7 +52,7 @@ export default function Dashboard() {
         // Edge Case 2: Validate Numeric Values
         const landSize = Number(formData.land_size_acres)
         const experience = Number(formData.experience_years)
-        const amount = loanAmount[0]
+        const amount = Number(loanAmount[0])
 
         if (isNaN(landSize) || landSize <= 0) {
             setError("Land size must be a valid positive number.")
@@ -61,6 +61,21 @@ export default function Dashboard() {
 
         if (isNaN(experience) || experience < 0) {
             setError("Farming experience cannot be negative.")
+            return
+        }
+
+        // Check for non-numeric characters (though type=number input handles most)
+        if (!/^\d+(\.\d+)?$/.test(formData.land_size_acres)) {
+            setError("Land size contains invalid characters.")
+            return
+        }
+        if (!/^\d+$/.test(formData.experience_years)) {
+            setError("Experience years must be a whole number.")
+            return
+        }
+
+        if (isNaN(amount) || amount <= 0) {
+            setError("Loan amount must be a valid positive number.")
             return
         }
 
@@ -161,16 +176,45 @@ export default function Dashboard() {
                             </CardHeader>
                             <CardContent className="space-y-8 p-8">
 
-                                <div className="space-y-2.5">
-                                    <Label htmlFor="farmer_id" className="text-sm font-semibold text-gray-300">Farmer ID</Label>
-                                    <Input
-                                        id="farmer_id"
-                                        placeholder="e.g. KC1-1001"
-                                        value={formData.farmer_id}
-                                        onChange={(e) => handleChange("farmer_id", e.target.value)}
-                                        className="h-12 !bg-[#0a0f1c] border-white/10 !text-white placeholder:text-gray-600 focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
-                                    />
-                                    <p className="text-xs text-gray-500">Enter your Kisan Card ID</p>
+                                <div className="space-y-4">
+                                    <div className="space-y-2.5">
+                                        <Label htmlFor="farmer_id" className="text-sm font-semibold text-gray-300">Farmer ID</Label>
+                                        <Input
+                                            id="farmer_id"
+                                            placeholder="e.g. KC1-1001"
+                                            value={formData.farmer_id}
+                                            onChange={(e) => handleChange("farmer_id", e.target.value)}
+                                            className="h-12 !bg-[#0a0f1c] border-white/10 !text-white placeholder:text-gray-600 focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
+                                        />
+                                        <p className="text-xs text-gray-500">Enter your Kisan Card ID</p>
+                                    </div>
+
+                                    <div className="space-y-2.5">
+                                        <div className="flex justify-between items-center">
+                                            <Label htmlFor="loan-amount" className="text-sm font-semibold text-gray-300">Requested Loan Amount (₹)</Label>
+                                            <span className="text-lg font-bold text-green-400">₹{loanAmount[0].toLocaleString()}</span>
+                                        </div>
+                                        <Input
+                                            id="loan-amount"
+                                            type="number"
+                                            value={loanAmount[0]}
+                                            onChange={(e) => setLoanAmount([Number(e.target.value)])}
+                                            className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
+                                        />
+                                    </div>
+
+                                    <div className="pt-2 pb-4">
+                                        <Slider
+                                            value={loanAmount}
+                                            onValueChange={setLoanAmount}
+                                            max={500000}
+                                            step={1000}
+                                            className="py-2 [&_[data-slot=slider-range]]:bg-green-500 [&_[data-slot=slider-thumb]]:border-green-500 [&_[data-slot=slider-thumb]]:bg-white"
+                                        />
+                                        <p className="text-right text-xs text-gray-500 mt-1">
+                                            Maximum: ₹5,00,000
+                                        </p>
+                                    </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -194,7 +238,6 @@ export default function Dashboard() {
                                             </SelectContent>
                                         </Select>
                                     </div>
-
                                     <div className="space-y-2.5">
                                         <Label htmlFor="land_size" className="text-sm font-semibold text-gray-300">Land Size (Acres)</Label>
                                         <Input
@@ -227,7 +270,6 @@ export default function Dashboard() {
                                             </SelectContent>
                                         </Select>
                                     </div>
-
                                     <div className="space-y-2.5">
                                         <Label htmlFor="irrigation" className="text-sm font-semibold text-gray-300">Irrigation Type</Label>
                                         <Select onValueChange={(val) => handleChange("irrigation", val)}>
@@ -241,27 +283,6 @@ export default function Dashboard() {
                                             </SelectContent>
                                         </Select>
                                     </div>
-                                </div>
-
-                                <div className="space-y-4 pt-2">
-                                    <div className="flex justify-between items-center">
-                                        <Label htmlFor="loan-amount" className="text-sm font-semibold text-gray-300">Requested Loan Amount (₹)</Label>
-                                        <span className="text-lg font-bold text-green-400">₹{loanAmount[0].toLocaleString()}</span>
-                                    </div>
-                                    <Input
-                                        id="loan-amount"
-                                        type="number"
-                                        value={loanAmount[0]}
-                                        onChange={(e) => setLoanAmount([Number(e.target.value)])}
-                                        className="h-12 !bg-[#0a0f1c] border-white/10 !text-white focus-visible:ring-green-500/50 focus-visible:border-green-500 rounded-xl"
-                                    />
-                                    <Slider
-                                        value={loanAmount}
-                                        onValueChange={setLoanAmount}
-                                        max={500000}
-                                        step={1000}
-                                        className="py-2 [&_[data-slot=slider-range]]:bg-green-500 [&_[data-slot=slider-thumb]]:border-green-500 [&_[data-slot=slider-thumb]]:bg-white"
-                                    />
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -292,7 +313,7 @@ export default function Dashboard() {
                                 </div>
 
                                 {error && (
-                                    <Alert variant="destructive" className="bg-red-500/10 text-red-400 border-red-500/20 [&>svg]:text-red-400">
+                                    <Alert variant="destructive" className="bg-red-500/5 text-red-300 border-red-500/10 [&>svg]:text-red-400">
                                         <AlertCircle className="h-4 w-4" />
                                         <AlertTitle>Validation Error</AlertTitle>
                                         <AlertDescription>
