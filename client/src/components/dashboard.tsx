@@ -247,10 +247,9 @@ export default function Dashboard() {
                                                 <SelectItem value="wheat" className="focus:bg-green-500/20 focus:text-green-400">Wheat</SelectItem>
                                                 <SelectItem value="maize" className="focus:bg-green-500/20 focus:text-green-400">Maize</SelectItem>
                                                 <SelectItem value="cotton" className="focus:bg-green-500/20 focus:text-green-400">Cotton</SelectItem>
-                                                <SelectItem value="sugarcane" className="focus:bg-green-500/20 focus:text-green-400">Sugarcane</SelectItem>
                                                 <SelectItem value="pulses" className="focus:bg-green-500/20 focus:text-green-400">Pulses</SelectItem>
                                                 <SelectItem value="millets" className="focus:bg-green-500/20 focus:text-green-400">Millets</SelectItem>
-                                                <SelectItem value="vegetables" className="focus:bg-green-500/20 focus:text-green-400">Vegetables</SelectItem>
+
                                             </SelectContent>
                                         </Select>
                                     </div>
@@ -288,8 +287,8 @@ export default function Dashboard() {
                                                 <SelectValue placeholder="Select loan purpose" />
                                             </SelectTrigger>
                                             <SelectContent className="bg-[#161b2c] border-white/10 text-white">
-                                                <SelectItem value="productive" className="focus:bg-green-500/20 focus:text-green-400">Productive</SelectItem>
-                                                <SelectItem value="semi" className="focus:bg-green-500/20 focus:text-green-400">Semi-Productive</SelectItem>
+                                                <SelectItem value="productive" className="focus:bg-green-500/20 focus:text-green-400">Agricultural Input</SelectItem>
+                                                <SelectItem value="semi" className="focus:bg-green-500/20 focus:text-green-400">Agricultural Investment</SelectItem>
                                                 <SelectItem value="consumption" className="focus:bg-green-500/20 focus:text-green-400">Consumption</SelectItem>
                                             </SelectContent>
                                         </Select>
